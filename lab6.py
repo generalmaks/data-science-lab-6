@@ -88,6 +88,8 @@ if __name__ == "__main__":
 
     # Генерація даних і показ аномалій
     x, modeled_data, anomaly_indices = model_data(n)
+    # Нормалізація даних
+    modeled_data = (modeled_data - np.mean(modeled_data)) / np.std(modeled_data)
     plt.figure(figsize=(12, 6))
     plt.plot(x, modeled_data, label="Датасет", alpha=0.7)
     plt.scatter(x[anomaly_indices], modeled_data[anomaly_indices], s=10, label="Anomalies")
